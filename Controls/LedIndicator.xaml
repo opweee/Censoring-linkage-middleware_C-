@@ -1,0 +1,16 @@
+<UserControl x:Class="MarkingBridge.Controls.LedIndicator"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="44" d:DesignWidth="44">
+    <Canvas x:Name="MainCanvas" Width="44" Height="44">
+        <!-- Outer circle -->
+        <Ellipse x:Name="OuterEllipse" Canvas.Left="2" Canvas.Top="2" Width="40" Height="40" Stroke="#e5e7eb" StrokeThickness="1"/>
+        <!-- Inner circle -->
+        <Ellipse x:Name="InnerEllipse" Canvas.Left="6" Canvas.Top="6" Width="32" Height="32" Fill="#9ca3af"/>
+        <!-- Highlight -->
+        <Ellipse x:Name="HighlightEllipse" Canvas.Left="14" Canvas.Top="8" Width="6" Height="6" Fill="White" Opacity="0.8"/>
+    </Canvas>
+</UserControl>

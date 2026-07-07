@@ -1,0 +1,58 @@
+<Application x:Class="MarkingBridge.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- 颜色资源 -->
+            <SolidColorBrush x:Key="BgMainBrush" Color="#f0f2f5"/>
+            <SolidColorBrush x:Key="BgCardBrush" Color="#ffffff"/>
+            <SolidColorBrush x:Key="BgInputBrush" Color="#eef0f4"/>
+            <SolidColorBrush x:Key="BgCardAltBrush" Color="#f7f8fa"/>
+
+            <SolidColorBrush x:Key="BorderBrush" Color="#d0d5dd"/>
+            <SolidColorBrush x:Key="BorderLightBrush" Color="#e5e7eb"/>
+
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#111827"/>
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#4b5563"/>
+            <SolidColorBrush x:Key="TextMutedBrush" Color="#9ca3af"/>
+
+            <SolidColorBrush x:Key="GreenBrush" Color="#10b981"/>
+            <SolidColorBrush x:Key="GreenDarkBrush" Color="#059669"/>
+            <SolidColorBrush x:Key="GreenBgBrush" Color="#ecfdf5"/>
+
+            <SolidColorBrush x:Key="RedBrush" Color="#ef4444"/>
+            <SolidColorBrush x:Key="RedDarkBrush" Color="#dc2626"/>
+            <SolidColorBrush x:Key="RedBgBrush" Color="#fef2f2"/>
+
+            <SolidColorBrush x:Key="BlueBrush" Color="#3b82f6"/>
+            <SolidColorBrush x:Key="BlueDarkBrush" Color="#2563eb"/>
+            <SolidColorBrush x:Key="BlueBgBrush" Color="#eff6ff"/>
+
+            <SolidColorBrush x:Key="OrangeBrush" Color="#f59e0b"/>
+            <SolidColorBrush x:Key="OrangeBgBrush" Color="#fffbeb"/>
+
+            <SolidColorBrush x:Key="CyanBrush" Color="#06b6d4"/>
+            <SolidColorBrush x:Key="CyanBgBrush" Color="#ecfeff"/>
+
+            <!-- 字体 -->
+            <FontFamily x:Key="FontSans">Microsoft YaHei, Segoe UI, Arial</FontFamily>
+            <FontFamily x:Key="FontMono">Consolas, Courier New, monospace</FontFamily>
+
+            <!-- 转换器 -->
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+            <!-- 全局样式 -->
+            <Style TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FontSans}"/>
+            </Style>
+
+            <Style TargetType="TextBox">
+                <Setter Property="FontFamily" Value="{StaticResource FontMono}"/>
+                <Setter Property="Padding" Value="6,4"/>
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+                <Setter Property="Background" Value="{StaticResource BgInputBrush}"/>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
