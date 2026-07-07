@@ -66,21 +66,26 @@ namespace MarkingBridge.Services
             {
                 case "start":
                     _signalState.StartCycle();
-                    _logService.Log("[触发] == START 收到, 周期开始 ==", "触发");
+                    _logService.Log("[触发] == START 收到, 周期开始 ==" , "触发");
                     break;
 
                 case "tcp_true":
-                    if (_signalState.InCycle)
-                    {
-                        _signalState.SetTcpTrue();
-                        await _serialReader.WriteFrameAsync();
-                        _signalState.SetSerialOutputDone();
-                        _logService.Log("[触发] == TCP true, 串口输出 AA 11 01 00 00 00 校验 BB ==", "触发");
-                    }
-                    else
+                    if (!_signalState.InCycle)
                     {
                         _logService.Log("[触发] 非周期中, TCP true 忽略", "触发");
+                        break;
                     }
+
+                    if (_signalState.LastSerialOut == SignalConstants.TRUE)
+                    {
+                        _logService.Log("[触发] 本周期已发送过串口帧, TCP true 再次收到也忽略", "触发");
+                        break;
+                    }
+
+                    _signalState.SetTcpTrue();
+                    await _serialReader.WriteFrameAsync();
+                    _signalState.SetSerialOutputDone();
+                    _logService.Log("[触发] == TCP true, 串口输出 AA 11 01 00 00 00 校验 BB =", "触发");
                     break;
 
                 case "ok":
@@ -130,3 +135,4 @@ namespace MarkingBridge.Services
         }
     }
 }
+

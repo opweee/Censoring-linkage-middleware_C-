@@ -107,6 +107,22 @@ namespace MarkingBridge.Models
             }
         }
 
+        public bool CanSendSerialOutput()
+        {
+            lock (_lock)
+            {
+                return _inCycle && _lastSerialOut != SignalConstants.TRUE;
+            }
+        }
+
+        public void MarkSerialOutputSent()
+        {
+            lock (_lock)
+            {
+                _lastSerialOut = SignalConstants.TRUE;
+            }
+        }
+
         public void SetTcpForward(string result)
         {
             lock (_lock)
